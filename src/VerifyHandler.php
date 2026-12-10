@@ -68,6 +68,7 @@ class VerifyHandler implements VerifyHandlerInterface
     {
         return [
             'publicKey' => $this->getCredentialRequestOptions($store, $method, true),
+            'passkeys' => RegisterHandler::allowsPasskeys(),
         ];
     }
 

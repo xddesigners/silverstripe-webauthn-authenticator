@@ -81,6 +81,18 @@ class RegisterHandler implements RegisterHandlerInterface
     }
 
     /**
+     * Whether the {@see $authenticator_attachment} mode also allows authenticators other than security keys, such as
+     * the device itself (fingerprint, face, PIN) or a password manager. Users know these as passkeys.
+     *
+     * @return bool
+     */
+    public static function allowsPasskeys(): bool
+    {
+        return static::config()->get('authenticator_attachment')
+            !== AuthenticatorSelectionCriteria::AUTHENTICATOR_ATTACHMENT_CROSS_PLATFORM;
+    }
+
+    /**
      * Stores any data required to handle a registration process with a method, and returns relevant state to be applied
      * to the front-end application managing the process.
      *
@@ -94,6 +106,7 @@ class RegisterHandler implements RegisterHandlerInterface
 
         return [
             'keyData' => $options,
+            'passkeys' => static::allowsPasskeys(),
         ];
     }
 
@@ -182,6 +195,13 @@ class RegisterHandler implements RegisterHandlerInterface
      */
     public function getDescription(): string
     {
+        if (static::allowsPasskeys()) {
+            return _t(
+                __CLASS__ . '.DESCRIPTION_PASSKEY',
+                'Use your fingerprint, face or device PIN, your password manager or a security key'
+            );
+        }
+
         return _t(
             __CLASS__ . '.DESCRIPTION',
             'A small USB device which is used for verifying you'

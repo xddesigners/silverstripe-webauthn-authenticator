@@ -153,6 +153,7 @@ class RegisterHandlerTest extends SapphireTest
         /** @var PublicKeyCredentialCreationOptions $options */
         $options = $result['keyData'];
         $this->assertInstanceOf(PublicKeyCredentialCreationOptions::class, $options);
+        $this->assertFalse($result['passkeys']);
     }
 
     public function testRegisterReturnsErrorWhenRequiredInformationIsMissing()
