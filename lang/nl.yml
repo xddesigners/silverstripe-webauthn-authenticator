@@ -1,7 +1,9 @@
 nl:
   SilverStripe\WebAuthn\Method:
     NAME: Beveiligingssleutel
+    NAME_PASSKEY: Passkey
     REQUIRES_HTTPS: 'Dit kan alleen gebruikt worden met HTTPS.'
   SilverStripe\WebAuthn\RegisterHandler:
     DESCRIPTION: 'Een USB-apparaat voor bevestiging'
+    DESCRIPTION_PASSKEY: 'Met je vingerafdruk, gezicht of pincode, je wachtwoordkluis of een beveiligingssleutel'
     SUPPORT_LINK_DESCRIPTION: 'Over het gebruik van beveiligingssleutels'
